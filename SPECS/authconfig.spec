@@ -1,13 +1,21 @@
 Summary: Command line tool for setting up authentication from network services
 Name: authconfig
 Version: 6.2.8
-Release: 1%{?dist}
+Release: 8%{?dist}
 License: GPLv2+
 ExclusiveOS: Linux
 Group: System Environment/Base
 URL: https://fedorahosted.org/authconfig
 Source: https://fedorahosted.org/releases/a/u/%{name}/%{name}-%{version}.tar.bz2
 Patch1: authconfig-6.2.8-paramcheck.patch
+Patch2: authconfig-6.2.8-no-gnome-screensaver.patch
+Patch3: authconfig-6.2.8-wait-for-card.patch
+Patch4: authconfig-6.2.8-translation-updates.patch
+Patch5: authconfig-6.2.8-norestart.patch
+Patch6: authconfig-6.2.8-notraceback.patch
+Patch7: authconfig-6.2.8-restorecon.patch
+Patch8: authconfig-6.2.8-sssd-enable.patch
+Patch9: authconfig-6.2.8-translation-updates-2.patch
 Requires: newt-python, pam >= 0.99.10.0, python, libpwquality > 0.9
 Conflicts: pam_krb5 < 1.49, samba-common < 3.0, samba-client < 3.0
 Conflicts: nss_ldap < 254, sssd < 0.99.1
@@ -37,6 +45,14 @@ authentication schemes.
 %prep
 %setup -q -n %{name}-%{version}
 %patch1 -p 1 -b .paramcheck
+%patch2 -p1 -b .no-gnome-screensaver
+%patch3 -p1 -b .card
+%patch4 -p1 -b .translations
+%patch5 -p1 -b .norestart
+%patch6 -p1 -b .notraceback
+%patch7 -p1 -b .restorecon
+%patch8 -p1 -b .sssd-enable
+%patch9 -p1 -b .translations2
 
 %build
 %configure
@@ -119,6 +135,30 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_datadir}/icons/hicolor/256x256/apps/system-config-authentication.*
 
 %changelog
+* Tue Feb 11 2014 Tomáš Mráz <tmraz@redhat.com> - 6.2.8-8
+- enable/start sssd only when config exists or enabled
+  for both pam and nsswitch.conf
+- updated translations
+
+* Wed Jan 29 2014 Tomáš Mráz <tmraz@redhat.com> - 6.2.8-7
+- check nslcd for restart when --enableforcelegacy is used
+- call restorecon on newly created configuration files
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 6.2.8-6
+- Mass rebuild 2014-01-24
+
+* Mon Jan 20 2014 Tomáš Mráz <tmraz@redhat.com> - 6.2.8-5
+- avoid traceback when switching LDAP off in GUI
+- restart only services with changed configuration
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 6.2.8-3
+- Mass rebuild 2013-12-27
+
+* Thu Dec  5 2013 Tomáš Mráz <tmraz@redhat.com> - 6.2.8-2
+- updated translations
+- make pam_pkcs11 not ignore the wait_for_card option
+- gnome-screensaver does not exist anymore
+
 * Fri Nov  1 2013 Tomáš Mráz <tmraz@redhat.com> - 6.2.8-1
 - detect invalid LDAP uri and report error
 - fix handling of IPA domain join errors and uninstall
