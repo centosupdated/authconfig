@@ -168,7 +168,7 @@ diff -up authconfig-6.2.8/authinfo.py.ipav2join authconfig-6.2.8/authinfo.py
  		return status == 0
  
  	def joinIPADomain(self, echo):
-@@ -4258,18 +4287,26 @@ class AuthInfo:
+@@ -4258,22 +4287,30 @@ class AuthInfo:
  				realm and "--realm=" or "", realm,
  				principal and "--principal=" or "", principal,
  				nontp,
@@ -201,3 +201,8 @@ diff -up authconfig-6.2.8/authinfo.py.ipav2join authconfig-6.2.8/authinfo.py
  		return status == 0
  
  	def uninstallIPA(self):
+-		cmd = PATH_IPA_CLIENT_INSTALL + " --uninstall --noac"
++		cmd = PATH_IPA_CLIENT_INSTALL + " --uninstall --noac --unattended"
+ 		os.system(cmd)
+ 
+ 	def toggleCachingService(self, nostart):

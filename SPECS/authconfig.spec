@@ -1,7 +1,7 @@
 Summary: Command line tool for setting up authentication from network services
 Name: authconfig
 Version: 6.2.8
-Release: 9%{?dist}
+Release: 10%{?dist}
 License: GPLv2+
 ExclusiveOS: Linux
 Group: System Environment/Base
@@ -22,6 +22,12 @@ Patch12: authconfig-6.2.8-altfiles.patch
 Patch13: authconfig-6.2.8-winbind-client.patch
 Patch14: authconfig-6.2.8-services.patch
 Patch15: authconfig-6.2.8-multiple-ldap-uris.patch
+Patch16: authconfig-6.2.8-jointitle.patch
+Patch17: authconfig-6.2.8-krb5comment.patch
+Patch18: authconfig-6.2.8-localetb.patch
+Patch19: authconfig-6.2.8-sssd-prompting.patch
+Patch20: authconfig-6.2.8-krb5-include.patch
+Patch21: authconfig-6.2.8-joinpassword.patch
 Requires: newt-python, pam >= 0.99.10.0, python, libpwquality > 0.9
 Conflicts: pam_krb5 < 1.49, samba-common < 3.0, samba-client < 3.0
 Conflicts: nss_ldap < 254, sssd < 0.99.1
@@ -66,6 +72,12 @@ authentication schemes.
 %patch13 -p1 -b .winbind-client
 %patch14 -p1 -b .services
 %patch15 -p1 -b .ldap-uris
+%patch16 -p1 -b .jointitle
+%patch17 -p1 -b .krb5comment
+%patch18 -p1 -b .localetb
+%patch19 -p1 -b .sssd-prompting
+%patch20 -p1 -b .krb5-include
+%patch21 -p1 -b .joinpassword
 
 %build
 %configure
@@ -96,7 +108,7 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %files -f %{name}.lang
 %defattr(-,root,root,-)
 %doc COPYING NOTES TODO README.samba3
-%ghost %config(noreplace) %{_sysconfdir}/sysconfig/authconfig
+%config(noreplace) %{_sysconfdir}/sysconfig/authconfig
 %ghost %config(noreplace) %{_sysconfdir}/pam.d/system-auth-ac
 %ghost %config(noreplace) %{_sysconfdir}/pam.d/password-auth-ac
 %ghost %config(noreplace) %{_sysconfdir}/pam.d/fingerprint-auth-ac
@@ -148,6 +160,17 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_datadir}/icons/hicolor/256x256/apps/system-config-authentication.*
 
 %changelog
+* Fri Jul  3 2015 Tomáš Mráz <tmraz@redhat.com> - 6.2.8-10
+- fix title of IPA domain join window (#1166119)
+- add --unattended to IPA uninstall command (#1166131)
+- do not mistake comment for krb5 realm name (#1184639)
+- do not traceback with incorrect locales (#1187020)
+- correct the package needed for winbind (#1190226)
+- install empty /etc/sysconfig/authconfig file (#1194698)
+- let SSSD prompt non-local users for passwords (#1204864)
+- add includedir /var/lib/sss/pubconf/krb5.include.d/ to krb5.conf (#1207552)
+- pass the password provided by --winbindjoin to net join (#1225089)
+
 * Mon Sep 29 2014 Tomáš Mráz <tmraz@redhat.com> - 6.2.8-9
 - do not overwrite special ldap base values
 - display error message if winbind or IPA domain join fails
